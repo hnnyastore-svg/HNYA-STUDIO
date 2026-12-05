@@ -5,8 +5,7 @@ app.use(express.json({ limit: '5mb' }));
 app.use(express.urlencoded({ extended: true }));
 
 const memoryDb = {
-  chats: {},
-  pricing: null
+  chats: {}
 };
 
 async function fbGet(path) {
@@ -156,44 +155,37 @@ ${catalogText}
   return `Terima kasih sudah menghubungi *${business.name}*! Kami melayani info harga/katalog, promo aktif, jam operasional (${business.hours}), dan pemesanan. Jika butuh bantuan khusus dari admin kami, silakan ketik *admin* ya kak.`;
 }
 
-app.post('/api/chat/simulate', async (req, res) => {
-  const { preset = 'kopi', customBusiness, message, sessionId = 'demo-user' } = req.body;
-  if (!message) return res.status(400).json({ error: 'Pesan kosong' });
-
-  const business = customBusiness || PRESET_BUSINESSES[preset] || PRESET_BUSINESSES.kopi;
-
-  if (message.trim().toLowerCase() === '/reset') {
-    await fbPatch(`chats/${sessionId}`, { mode: 'AI_ACTIVE', updatedAt: Date.now() });
-    return res.json({
-      mode: 'AI_ACTIVE',
-      reply: 'Sesi direset. AI Asisten kembali aktif melayani pertanyaan Anda.'
-    });
+// Endpoint Admin Server-Side untuk Update Harga ke Firebase secara Aman (Terlindungi PIN Server)
+app.post('/api/admin/update-pricing', async (req, res) => {
+  const { pin, pricing } = req.body || {};
+  const expectedPin = process.env.OWNER_PIN || '050808';
+  if (String(pin) !== String(expectedPin)) {
+    return res.status(401).json({ error: 'PIN Owner salah.' });
   }
-
-  const chatState = await fbGet(`chats/${sessionId}`);
-  if (chatState?.mode === 'HUMAN_MODE') {
-    return res.json({
-      mode: 'HUMAN_MODE',
-      reply: 'Percakapan ini sudah dialihkan ke Admin Manusia. Admin akan segera membalas chat Anda. (Ketik /reset pada simulator untuk mengaktifkan AI kembali).'
-    });
+  if (!pricing || !pricing.lite || !pricing.hemat || !pricing.laris || !pricing.tahunan) {
+    return res.status(400).json({ error: 'Format data harga tidak valid.' });
   }
-
-  if (needsHumanHandoff(message)) {
-    await fbPatch(`chats/${sessionId}`, {
-      mode: 'HUMAN_MODE',
-      lastMessage: message,
-      handoffAt: Date.now()
-    });
-    return res.json({
-      mode: 'HUMAN_MODE',
-      reply: `Baik kak, percakapan ini saya teruskan ke *Admin ${business.name}* agar dibantu langsung ya. Mohon ditunggu sebentar.`
-    });
+  const dbUrl = process.env.FIREBASE_DATABASE_URL;
+  if (!dbUrl) {
+    return res.status(400).json({ error: 'FIREBASE_DATABASE_URL belum diatur di Vercel.' });
   }
-
-  const reply = await generateBotReply(business, message);
-  res.json({ mode: 'AI_ACTIVE', reply });
+  try {
+    const clean = dbUrl.replace(/\/$/, '');
+    const fbRes = await fetch(`${clean}/hnya_studio/pricing.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(pricing)
+    });
+    if (!fbRes.ok) {
+      return res.status(502).json({ error: 'Gagal menulis ke Firebase. Cek Rules Firebase Anda.' });
+    }
+    return res.json({ ok: true, message: 'Harga berhasil diperbarui secara global di Firebase.' });
+  } catch (err) {
+    return res.status(500).json({ error: 'Terjadi kesalahan server saat menghubungi Firebase.' });
+  }
 });
 
+// Webhook Universal untuk WA Gateway (Fonnte / Wablas / Custom Bridge)
 app.post('/api/webhook/wa-gateway', async (req, res) => {
   try {
     const sender = req.body.sender || req.body.from || req.body.phone;
@@ -230,6 +222,7 @@ app.post('/api/webhook/wa-gateway', async (req, res) => {
   }
 });
 
+// Verifikasi Webhook WhatsApp Cloud API Resmi (Meta)
 app.get('/api/webhook/meta', (req, res) => {
   const mode = req.query['hub.mode'];
   const token = req.query['hub.verify_token'];
