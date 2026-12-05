@@ -75,9 +75,6 @@
         <a href="#paket" onclick="toggleDrawer(false)" class="px-3 py-2.5 rounded-lg text-ink hover:bg-canvas font-medium">Daftar Paket &amp; Rules Lengkap</a>
         <a href="#matriks" onclick="toggleDrawer(false)" class="px-3 py-2.5 rounded-lg text-ink hover:bg-canvas font-medium">Matriks Perbedaan &amp; Tanggung Jawab</a>
         <a href="#integrasi" onclick="toggleDrawer(false)" class="px-3 py-2.5 rounded-lg text-ink hover:bg-canvas font-medium">Jalur Integrasi WhatsApp</a>
-        <button onclick="toggleDrawer(false); openOwnerModal();" class="text-left px-3 py-2.5 rounded-lg text-muted hover:text-ink hover:bg-canvas text-xs mt-2 border-t border-borderline pt-3">
-          Pengaturan Harga Owner (Firebase)
-        </button>
       </nav>
     </div>
 
@@ -307,7 +304,7 @@
     <section id="paket" class="py-12 border-t border-borderline">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-2">
         <h2 class="text-2xl font-bold text-ink">Daftar Paket, Rules &amp; Konsekuensi Layanan</h2>
-        <span id="pricingSyncStatus" class="text-[11px] text-muted">Harga sinkron dengan konfigurasi Studio</span>
+        <span id="pricingSyncStatus" class="text-[11px] text-muted">Daftar harga resmi HNYA Studio</span>
       </div>
       <p class="text-sm text-muted max-w-2xl mb-8">
         Setiap paket memiliki batas fitur, aturan main, serta pembagian tanggung jawab yang tertulis terbuka agar tidak ada kesalahpahaman saat operasional berjalan.
@@ -588,8 +585,7 @@
         </svg>
         <span>HNYA Studio &bull; Semarang, Jawa Tengah</span>
       </div>
-      <div class="flex items-center gap-4">
-        <button onclick="openOwnerModal()" class="text-muted hover:text-ink underline">Atur Harga (Owner)</button>
+      <div>
         <a id="footerWaLink" href="https://wa.me/6285885051906?text=Halo%20HNYA%20Studio,%20saya%20ingin%20konsultasi%20pemasangan%20chatbot." target="_blank" class="text-ink font-medium underline">
           WhatsApp HNYA Studio (0858-8505-1906)
         </a>
@@ -597,22 +593,21 @@
     </div>
   </footer>
 
-  <!-- Modal Pengaturan Harga Dinamis (Firebase Ready) -->
+  <!-- Modal Pengaturan Harga Owner (Terkunci PIN & Tersembunyi dari Pengunjung Umum) -->
   <div id="ownerModal" class="fixed inset-0 bg-black/40 z-50 hidden items-center justify-center p-4">
     <div class="bg-surface border border-borderline rounded-xl max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto space-y-4">
       <div class="flex items-center justify-between pb-3 border-b border-borderline">
         <div>
-          <h3 class="text-base font-bold text-ink">Pengaturan Harga Dinamis HNYA Studio</h3>
-          <p class="text-[11px] text-muted">Ubah harga tanpa mengedit kode &bull; Siap sinkron ke Firebase Realtime Database</p>
+          <h3 class="text-base font-bold text-ink">Panel Owner Terproteksi PIN</h3>
+          <p class="text-[11px] text-muted">Perubahan disimpan langsung ke Firebase via server Vercel</p>
         </div>
         <button onclick="closeOwnerModal()" class="p-1.5 rounded-lg border border-borderline text-muted hover:text-ink text-xs">Tutup</button>
       </div>
 
       <div class="space-y-3 text-xs">
         <div>
-          <label class="block font-medium text-ink mb-1">URL Firebase Realtime Database (Opsional)</label>
-          <input id="cfgFbUrl" type="url" placeholder="https://nama-project-default-rtdb.firebaseio.com" class="w-full px-3 py-2 border border-borderline rounded-lg bg-canvas focus:bg-surface focus:outline-none focus:border-ink" />
-          <p class="text-[11px] text-muted mt-1">Jika diisi, halaman otomatis membaca data dari node <code>/hnya_studio/pricing.json</code> setiap kali dibuka.</p>
+          <label class="block font-medium text-ink mb-1">Verifikasi PIN Owner (6 Digit)</label>
+          <input id="cfgOwnerPin" type="password" inputmode="numeric" maxlength="6" placeholder="Masukkan PIN Owner" class="w-full px-3 py-2 border border-borderline rounded-lg bg-canvas focus:bg-surface focus:outline-none focus:border-ink" />
         </div>
 
         <div class="grid grid-cols-2 gap-3">
@@ -667,18 +662,12 @@
           </div>
         </div>
 
-        <div>
-          <label class="block font-medium text-ink mb-1">JSON Siap Salin ke Firebase (<code>/hnya_studio/pricing</code>)</label>
-          <textarea id="cfgJsonPreview" rows="4" readonly class="w-full px-3 py-2 font-mono text-[11px] border border-borderline rounded-lg bg-canvas text-muted"></textarea>
-        </div>
+        <div id="ownerSaveFeedback" class="hidden text-xs p-2.5 rounded-lg border border-borderline bg-canvas text-ink"></div>
       </div>
 
       <div class="flex flex-wrap justify-between gap-2 pt-3 border-t border-borderline">
-        <button onclick="resetPricingConfig()" class="px-3 py-2 rounded-lg border border-borderline text-xs text-muted hover:text-ink">Reset Default</button>
-        <div class="flex gap-2">
-          <button onclick="copyPricingJson()" class="px-3 py-2 rounded-lg border border-ink text-xs font-medium text-ink">Salin JSON Firebase</button>
-          <button onclick="savePricingConfig()" class="px-4 py-2 rounded-lg bg-ink text-white text-xs font-medium">Terapkan &amp; Simpan</button>
-        </div>
+        <button onclick="lockOwnerSession()" class="px-3 py-2 rounded-lg border border-borderline text-xs text-muted hover:text-ink">Kunci &amp; Keluar</button>
+        <button onclick="savePricingToServer()" class="px-4 py-2 rounded-lg bg-ink text-white text-xs font-medium">Simpan ke Firebase Global</button>
       </div>
     </div>
   </div>
@@ -686,9 +675,10 @@
   <script>
     const STUDIO_WA = '6285885051906';
 
-    // Konfigurasi Harga Dinamis Default (Bisa ditimpa otomatis oleh Firebase Realtime Database)
+    // Isi URL Firebase Realtime Database Anda di bawah ini agar semua pengunjung membaca harga live secara otomatis:
+    const FIREBASE_DB_URL = '';
+
     const DEFAULT_PRICING = {
-      firebaseUrl: '',
       discountPercent: 12,
       lite: { strike: 10000, final: 6000 },
       hemat: { strike: 62000, final: 55000, setup: 99000 },
@@ -696,7 +686,7 @@
       tahunan: { strike: 1065000, final: 935000 }
     };
 
-    let activePricing = JSON.parse(localStorage.getItem('hnya_pricing_cfg') || 'null') || structuredClone(DEFAULT_PRICING);
+    let activePricing = structuredClone(DEFAULT_PRICING);
 
     function formatRp(num) {
       return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
@@ -743,24 +733,35 @@
     }
 
     async function syncPricingFromFirebase() {
-      const url = activePricing.firebaseUrl;
-      if (!url) return;
+      if (!FIREBASE_DB_URL) return;
       try {
-        const cleanUrl = url.replace(/\/$/, '');
+        const cleanUrl = FIREBASE_DB_URL.replace(/\/$/, '');
         const res = await fetch(`${cleanUrl}/hnya_studio/pricing.json`);
         if (!res.ok) return;
         const remote = await res.json();
         if (remote && remote.lite && remote.hemat && remote.laris && remote.tahunan) {
-          const merged = { ...activePricing, ...remote, firebaseUrl: url };
-          localStorage.setItem('hnya_pricing_cfg', JSON.stringify(merged));
-          applyPricingToUI(merged);
-          document.getElementById('pricingSyncStatus').textContent = 'Harga tersinkron live dari Firebase';
+          applyPricingToUI({ ...DEFAULT_PRICING, ...remote });
+          document.getElementById('pricingSyncStatus').textContent = 'Harga aktif terverifikasi';
         }
       } catch (e) {}
     }
 
+    // Akses Owner hanya terbuka melalui parameter URL ?owner=1 atau pintasan keyboard Alt+Shift+H
+    function checkOwnerTrigger() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('owner') === '1') {
+        openOwnerModal();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.altKey && e.shiftKey && e.key.toLowerCase() === 'h') {
+        openOwnerModal();
+      }
+    });
+
     function openOwnerModal() {
-      document.getElementById('cfgFbUrl').value = activePricing.firebaseUrl || '';
+      document.getElementById('cfgOwnerPin').value = '';
       document.getElementById('cfgLiteFinal').value = activePricing.lite.final;
       document.getElementById('cfgLiteStrike').value = activePricing.lite.strike;
       document.getElementById('cfgHematFinal').value = activePricing.hemat.final;
@@ -771,7 +772,7 @@
       document.getElementById('cfgTahunanFinal').value = activePricing.tahunan.final;
       document.getElementById('cfgTahunanStrike').value = activePricing.tahunan.strike;
       document.getElementById('cfgDiscountPct').value = activePricing.discountPercent;
-      updateJsonPreview();
+      document.getElementById('ownerSaveFeedback').classList.add('hidden');
 
       const modal = document.getElementById('ownerModal');
       modal.classList.remove('hidden');
@@ -784,9 +785,24 @@
       modal.classList.remove('flex');
     }
 
-    function buildCfgFromInputs() {
-      return {
-        firebaseUrl: document.getElementById('cfgFbUrl').value.trim(),
+    function lockOwnerSession() {
+      closeOwnerModal();
+      if (window.location.search.includes('owner=1')) {
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+    }
+
+    async function savePricingToServer() {
+      const pin = document.getElementById('cfgOwnerPin').value.trim();
+      const fb = document.getElementById('ownerSaveFeedback');
+      fb.classList.remove('hidden');
+
+      if (!pin) {
+        fb.textContent = 'Masukkan PIN Owner 6 digit terlebih dahulu.';
+        return;
+      }
+
+      const payload = {
         discountPercent: Number(document.getElementById('cfgDiscountPct').value) || 12,
         lite: {
           strike: Number(document.getElementById('cfgLiteStrike').value) || 10000,
@@ -806,34 +822,25 @@
           final: Number(document.getElementById('cfgTahunanFinal').value) || 935000
         }
       };
-    }
 
-    function updateJsonPreview() {
-      const cfg = buildCfgFromInputs();
-      const { firebaseUrl, ...firebasePayload } = cfg;
-      document.getElementById('cfgJsonPreview').value = JSON.stringify(firebasePayload, null, 2);
-    }
+      fb.textContent = 'Memverifikasi PIN & menyimpan ke server...';
 
-    function savePricingConfig() {
-      const cfg = buildCfgFromInputs();
-      localStorage.setItem('hnya_pricing_cfg', JSON.stringify(cfg));
-      applyPricingToUI(cfg);
-      updateJsonPreview();
-      if (cfg.firebaseUrl) syncPricingFromFirebase();
-      closeOwnerModal();
-    }
-
-    function resetPricingConfig() {
-      localStorage.removeItem('hnya_pricing_cfg');
-      applyPricingToUI(structuredClone(DEFAULT_PRICING));
-      openOwnerModal();
-    }
-
-    function copyPricingJson() {
-      updateJsonPreview();
-      const box = document.getElementById('cfgJsonPreview');
-      box.select();
-      navigator.clipboard?.writeText(box.value);
+      try {
+        const res = await fetch('/api/admin/update-pricing', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pin, pricing: payload })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          fb.textContent = data.error || 'Gagal menyimpan harga.';
+          return;
+        }
+        applyPricingToUI(payload);
+        fb.textContent = data.message || 'Harga berhasil disimpan secara global.';
+      } catch (e) {
+        fb.textContent = 'Server belum aktif. Pastikan sudah di-deploy ke Vercel & FIREBASE_DATABASE_URL terpasang.';
+      }
     }
 
     function toggleDrawer(open) {
@@ -848,7 +855,6 @@
       }
     }
 
-    // State Simulator Chat
     let currentTrack = 'ai';
     let currentPresetKey = 'kopi';
     let humanMode = false;
@@ -1079,10 +1085,11 @@
     }
 
     // Inisialisasi Halaman
-    applyPricingToUI(activePricing);
+    applyPricingToUI(DEFAULT_PRICING);
     syncPricingFromFirebase();
     loadPreset('kopi');
     switchTrack('ai');
+    checkOwnerTrigger();
   </script>
 </body>
 </html>
