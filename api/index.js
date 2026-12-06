@@ -1,9 +1,13 @@
 import crypto from 'node:crypto';
 
-const HANDOFF_DURATION_MS = 48 * 60 * 60 * 1000; // 2 hari (48 jam)
+const HANDOFF_DURATION_MS = 48 * 60 * 60 * 1000; // 48 jam
 
 function hashSenderPhone(phone) {
   return crypto.createHash('sha256').update(String(phone)).digest('hex').slice(0, 32);
+}
+
+function cleanPhone(raw) {
+  return String(raw || '').split('@')[0].replace(/[^0-9]/g, '');
 }
 
 function isExplicitAdminRequest(text) {
@@ -19,7 +23,7 @@ function isExplicitAdminRequest(text) {
 async function sendGatewayMessage(botConfig, targetPhone, text) {
   if (botConfig.provider === 'wablas') {
     const wablasDomain = (process.env.WABLAS_DOMAIN || 'https://smg.wablas.com').replace(/\/$/, '');
-    await fetch(`${wablasDomain}/api/send-message`, {
+    const resp = await fetch(`${wablasDomain}/api/send-message`, {
       method: 'POST',
       headers: {
         Authorization: botConfig.token,
@@ -30,10 +34,12 @@ async function sendGatewayMessage(botConfig, targetPhone, text) {
         message: text
       })
     });
+    const respText = await resp.text();
+    console.log('Wablas send-message status:', resp.status, respText);
     return;
   }
 
-  await fetch('https://api.fonnte.com/send', {
+  const resp = await fetch('https://api.fonnte.com/send', {
     method: 'POST',
     headers: {
       Authorization: botConfig.token,
@@ -44,6 +50,7 @@ async function sendGatewayMessage(botConfig, targetPhone, text) {
       message: text
     })
   });
+  console.log('Fonnte send status:', resp.status);
 }
 
 export default async function handler(req, res) {
@@ -56,19 +63,22 @@ export default async function handler(req, res) {
   }
 
   try {
-    const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
+    const rawBody = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
+    const body = rawBody.data && typeof rawBody.data === 'object' ? rawBody.data : rawBody;
 
-    const receiverNum = String(body.receiver || body.device || '').replace(/[^0-9]/g, '');
+    console.log('Incoming webhook keys:', Object.keys(body), 'device:', body.device, 'receiver:', body.receiver);
+
+    const receiverNum = cleanPhone(body.receiver || body.device);
     const deviceCode = String(body.device || body.instance || '').trim();
     const senderRaw = body.sender || body.phone || body.from || '';
-    const messageText = (body.message || body.text || '').trim();
+    const messageText = String(body.message || body.text || body.body || '').trim();
     const isFromMe = Boolean(body.fromMe || body.isFromMe);
     const isGroup = Boolean(body.isGroup) || String(senderRaw).endsWith('@g.us');
 
-    const sender = String(senderRaw).replace(/[^0-9]/g, '');
+    const sender = cleanPhone(senderRaw);
 
     if (!sender || !messageText || isFromMe || isGroup) {
-      return res.status(200).json({ ignored: true });
+      return res.status(200).json({ ignored: true, reason: { sender: Boolean(sender), messageText: Boolean(messageText), isFromMe, isGroup } });
     }
 
     const firebaseUrl = (
@@ -76,12 +86,11 @@ export default async function handler(req, res) {
       'https://hnyastudio-default-rtdb.asia-southeast1.firebasedatabase.app'
     ).replace(/\/$/, '');
 
-    // Ambil semua bot terdaftar dan cocokkan berdasarkan No. WA Bot maupun Device ID Wablas
     const allBotsRes = await fetch(`${firebaseUrl}/hnyya_studio/bots.json`);
     const allBots = (await allBotsRes.json()) || {};
 
     let botConfig = null;
-    let botKey = receiverNum;
+    let botKey = receiverNum || deviceCode;
 
     if (receiverNum && allBots[receiverNum]) {
       botConfig = allBots[receiverNum];
@@ -90,22 +99,26 @@ export default async function handler(req, res) {
       botConfig = allBots[deviceCode];
       botKey = deviceCode;
     } else {
-      const foundEntry = Object.entries(allBots).find(([key, val]) => {
-        if (!val || typeof val !== 'object') return false;
-        const cleanSaved = String(val.device || key).replace(/[^0-9]/g, '');
-        return (receiverNum && cleanSaved === receiverNum) || (deviceCode && String(val.device) === deviceCode);
+      const validBots = Object.entries(allBots).filter(([, val]) => val && typeof val === 'object' && val.active);
+      const exactMatch = validBots.find(([key, val]) => {
+        const savedPhone = cleanPhone(val.device || key);
+        return (receiverNum && savedPhone === receiverNum) || (deviceCode && String(val.device) === deviceCode);
       });
-      if (foundEntry) {
-        botKey = foundEntry[0];
-        botConfig = foundEntry[1];
+      if (exactMatch) {
+        botKey = exactMatch[0];
+        botConfig = exactMatch[1];
+      } else if (validBots.length === 1) {
+        // Fallback otomatis jika hanya ada 1 bot aktif terdaftar
+        botKey = validBots[0][0];
+        botConfig = validBots[0][1];
       }
     }
 
     if (!botConfig || !botConfig.active) {
+      console.log('Bot not matched/inactive:', { receiverNum, deviceCode, availableKeys: Object.keys(allBots) });
       return res.status(200).json({ status: 'Bot inactive or not registered', receiverNum, deviceCode });
     }
 
-    // Hash satu arah nomor pelanggan agar nomor asli tidak tersimpan di database
     const senderHash = hashSenderPhone(sender);
     const pauseUrl = `${firebaseUrl}/hnyya_studio/paused/${botKey}/${senderHash}.json`;
 
@@ -120,6 +133,7 @@ export default async function handler(req, res) {
 
     const geminiApiKey = process.env.GEMINI_API_KEY;
     if (!geminiApiKey) {
+      console.error('GEMINI_API_KEY missing');
       return res.status(500).json({ error: 'GEMINI_API_KEY belum diset di Vercel' });
     }
 
@@ -152,6 +166,9 @@ export default async function handler(req, res) {
       );
 
       const aiData = await aiRes.json();
+      if (!aiRes.ok) {
+        console.error('Gemini API error:', aiRes.status, JSON.stringify(aiData));
+      }
       const rawReply = aiData?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '';
 
       if (rawReply.startsWith('[HANDOFF_ADMIN]')) {
@@ -176,7 +193,7 @@ export default async function handler(req, res) {
         replyText = `Baik, pesan Anda kami teruskan ke Admin ${botConfig.clientName}. Asisten otomatis dinonaktifkan sementara selama 2 hari agar Admin dapat melayani Anda secara langsung.`;
       }
 
-      const adminNotify = String(botConfig.adminNotifyNumber || '').replace(/[^0-9]/g, '');
+      const adminNotify = cleanPhone(botConfig.adminNotifyNumber);
       if (adminNotify && adminNotify !== sender) {
         const alertText = `[Notifikasi ${botConfig.clientName}]\nPelanggan (${sender}) meminta berbicara langsung dengan Admin. AI Bot otomatis dijeda selama 2 hari untuk nomor tersebut.`;
         await sendGatewayMessage(botConfig, adminNotify, alertText);
@@ -187,6 +204,7 @@ export default async function handler(req, res) {
 
     return res.status(200).json({ success: true, handoff: shouldHandoff });
   } catch (err) {
+    console.error('Webhook fatal error:', err);
     return res.status(500).json({ error: err.message || 'Internal Server Error' });
   }
 }
