@@ -72,10 +72,10 @@ export default async function handler(req, res) {
 
     const firebaseUrl = (
       process.env.FIREBASE_DB_URL ||
-      'https://peminjamanbuku-16b1a-default-rtdb.asia-southeast1.firebasedatabase.app'
+      'https://hnyastudio-default-rtdb.asia-southeast1.firebasedatabase.app'
     ).replace(/\/$/, '');
 
-    // Ambil konfigurasi bot klien dari Firebase
+    // Ambil konfigurasi bot klien dari Firebase Hnyya Studio
     const botRes = await fetch(`${firebaseUrl}/hnyya_studio/bots/${device}.json`);
     const botConfig = await botRes.json();
 
@@ -94,7 +94,6 @@ export default async function handler(req, res) {
     if (pauseState && Number(pauseState.pausedUntil) > Date.now()) {
       return res.status(200).json({ status: 'Paused for human admin (48h window)' });
     } else if (pauseState && Number(pauseState.pausedUntil) <= Date.now()) {
-      // Hapus penanda jeda yang sudah melewati 2 hari
       await fetch(pauseUrl, { method: 'DELETE' });
     }
 
@@ -166,7 +165,7 @@ export default async function handler(req, res) {
       }
     }
 
-    // Kirim balasan ke pelanggan (tanpa menyimpan log isi chat ke database)
+    // Kirim balasan ke pelanggan (Zero-Log: isi chat tidak disimpan ke database)
     await sendGatewayMessage(botConfig, sender, replyText);
 
     return res.status(200).json({
