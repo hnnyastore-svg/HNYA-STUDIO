@@ -18,7 +18,7 @@ function isExplicitAdminRequest(text) {
 
 async function sendGatewayMessage(botConfig, targetPhone, text) {
   if (botConfig.provider === 'wablas') {
-    const wablasDomain = process.env.WABLAS_DOMAIN || 'https://pati.wablas.com';
+    const wablasDomain = (process.env.WABLAS_DOMAIN || 'https://smg.wablas.com').replace(/\/$/, '');
     await fetch(`${wablasDomain}/api/send-message`, {
       method: 'POST',
       headers: {
@@ -58,15 +58,16 @@ export default async function handler(req, res) {
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
 
-    const deviceRaw = body.device || body.receiver || body.instance || '';
+    const receiverNum = String(body.receiver || body.device || '').replace(/[^0-9]/g, '');
+    const deviceCode = String(body.device || body.instance || '').trim();
     const senderRaw = body.sender || body.phone || body.from || '';
     const messageText = (body.message || body.text || '').trim();
     const isFromMe = Boolean(body.fromMe || body.isFromMe);
+    const isGroup = Boolean(body.isGroup) || String(senderRaw).endsWith('@g.us');
 
-    const device = String(deviceRaw).replace(/[^0-9]/g, '');
     const sender = String(senderRaw).replace(/[^0-9]/g, '');
 
-    if (!device || !sender || !messageText || isFromMe || String(senderRaw).endsWith('@g.us')) {
+    if (!sender || !messageText || isFromMe || isGroup) {
       return res.status(200).json({ ignored: true });
     }
 
@@ -75,19 +76,39 @@ export default async function handler(req, res) {
       'https://hnyastudio-default-rtdb.asia-southeast1.firebasedatabase.app'
     ).replace(/\/$/, '');
 
-    // Ambil konfigurasi bot klien dari Firebase Hnyya Studio
-    const botRes = await fetch(`${firebaseUrl}/hnyya_studio/bots/${device}.json`);
-    const botConfig = await botRes.json();
+    // Ambil semua bot terdaftar dan cocokkan berdasarkan No. WA Bot maupun Device ID Wablas
+    const allBotsRes = await fetch(`${firebaseUrl}/hnyya_studio/bots.json`);
+    const allBots = (await allBotsRes.json()) || {};
+
+    let botConfig = null;
+    let botKey = receiverNum;
+
+    if (receiverNum && allBots[receiverNum]) {
+      botConfig = allBots[receiverNum];
+      botKey = receiverNum;
+    } else if (deviceCode && allBots[deviceCode]) {
+      botConfig = allBots[deviceCode];
+      botKey = deviceCode;
+    } else {
+      const foundEntry = Object.entries(allBots).find(([key, val]) => {
+        if (!val || typeof val !== 'object') return false;
+        const cleanSaved = String(val.device || key).replace(/[^0-9]/g, '');
+        return (receiverNum && cleanSaved === receiverNum) || (deviceCode && String(val.device) === deviceCode);
+      });
+      if (foundEntry) {
+        botKey = foundEntry[0];
+        botConfig = foundEntry[1];
+      }
+    }
 
     if (!botConfig || !botConfig.active) {
-      return res.status(200).json({ status: 'Bot inactive or not registered' });
+      return res.status(200).json({ status: 'Bot inactive or not registered', receiverNum, deviceCode });
     }
 
     // Hash satu arah nomor pelanggan agar nomor asli tidak tersimpan di database
     const senderHash = hashSenderPhone(sender);
-    const pauseUrl = `${firebaseUrl}/hnyya_studio/paused/${device}/${senderHash}.json`;
+    const pauseUrl = `${firebaseUrl}/hnyya_studio/paused/${botKey}/${senderHash}.json`;
 
-    // Cek apakah nomor pelanggan sedang dalam masa jeda 2 hari (48 jam) untuk admin manusia
     const pauseRes = await fetch(pauseUrl);
     const pauseState = await pauseRes.json();
 
@@ -99,10 +120,9 @@ export default async function handler(req, res) {
 
     const geminiApiKey = process.env.GEMINI_API_KEY;
     if (!geminiApiKey) {
-      return res.status(500).json({ error: 'GEMINI_API_KEY belum diset di Vercel Environment Variables' });
+      return res.status(500).json({ error: 'GEMINI_API_KEY belum diset di Vercel' });
     }
 
-    // Deteksi langsung jika pelanggan meminta berbicara dengan admin manusia
     let shouldHandoff = isExplicitAdminRequest(messageText);
     let replyText = '';
 
@@ -144,7 +164,6 @@ export default async function handler(req, res) {
       }
     }
 
-    // Jika terjadi eskalasi ke admin: aktifkan jeda 48 jam (2 hari) untuk nomor hash ini
     if (shouldHandoff) {
       const pausedUntil = Date.now() + HANDOFF_DURATION_MS;
       await fetch(pauseUrl, {
@@ -157,7 +176,6 @@ export default async function handler(req, res) {
         replyText = `Baik, pesan Anda kami teruskan ke Admin ${botConfig.clientName}. Asisten otomatis dinonaktifkan sementara selama 2 hari agar Admin dapat melayani Anda secara langsung.`;
       }
 
-      // Kirim notifikasi ke nomor WhatsApp Admin Klien (jika diisi saat konfigurasi)
       const adminNotify = String(botConfig.adminNotifyNumber || '').replace(/[^0-9]/g, '');
       if (adminNotify && adminNotify !== sender) {
         const alertText = `[Notifikasi ${botConfig.clientName}]\nPelanggan (${sender}) meminta berbicara langsung dengan Admin. AI Bot otomatis dijeda selama 2 hari untuk nomor tersebut.`;
@@ -165,13 +183,9 @@ export default async function handler(req, res) {
       }
     }
 
-    // Kirim balasan ke pelanggan (Zero-Log: isi chat tidak disimpan ke database)
     await sendGatewayMessage(botConfig, sender, replyText);
 
-    return res.status(200).json({
-      success: true,
-      handoff: shouldHandoff
-    });
+    return res.status(200).json({ success: true, handoff: shouldHandoff });
   } catch (err) {
     return res.status(500).json({ error: err.message || 'Internal Server Error' });
   }
