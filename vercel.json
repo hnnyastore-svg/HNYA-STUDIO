@@ -2,6 +2,6 @@
   "version": 2,
   "outputDirectory": "public",
   "rewrites": [
-    { "source": "/api/webhook", "destination": "/api/webhook.js" }
+    { "source": "/api/demo", "destination": "/api/demo.js" }
   ]
 }
