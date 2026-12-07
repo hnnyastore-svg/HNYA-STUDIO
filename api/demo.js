@@ -35,7 +35,7 @@ export default async function handler(req, res) {
       }
     };
 
-    const modelsToTry = ['gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+    const modelsToTry = ['gemini-3.5-flash', 'gemini-3.5-flash-lite'];
     let aiData = null;
     let lastError = 'Gagal menghubungi AI';
 
