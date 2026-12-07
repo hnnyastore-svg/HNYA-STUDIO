@@ -13,7 +13,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Pesan tidak boleh kosong' });
     }
 
-    const geminiApiKey = process.env.GEMINI_API_KEY;
+    const geminiApiKey = (process.env.GEMINI_API_KEY || '').trim();
     if (!geminiApiKey) {
       return res.status(500).json({ error: 'GEMINI_API_KEY belum diset di Vercel' });
     }
@@ -26,33 +26,46 @@ export default async function handler(req, res) {
       'ATURAN PENTING: Jika pelanggan meminta berbicara langsung dengan admin/manusia/CS asli (misal: "bicara dengan admin", "chat cs asli", "hubungkan ke admin"), awali balasanmu persis dengan kode [HANDOFF_ADMIN] diikuti satu kalimat sopan bahwa chat diteruskan ke Admin dan AI otomatis jeda 2 hari.'
     ].join('\n\n');
 
-    const aiRes = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiApiKey}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemInstruction }] },
-          contents: [{ role: 'user', parts: [{ text: message }] }],
-          generationConfig: {
-            temperature: 0.4,
-            maxOutputTokens: 380
-          }
-        })
+    const payload = {
+      systemInstruction: { parts: [{ text: systemInstruction }] },
+      contents: [{ role: 'user', parts: [{ text: message }] }],
+      generationConfig: {
+        temperature: 0.4,
+        maxOutputTokens: 380
       }
-    );
+    };
 
-    const aiData = await aiRes.json();
-    if (!aiRes.ok) {
-      return res.status(502).json({ error: 'Gagal menghubungi AI', detail: aiData?.error?.message });
+    const modelsToTry = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+    let aiData = null;
+    let lastError = 'Gagal menghubungi AI';
+
+    for (const model of modelsToTry) {
+      const aiRes = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(geminiApiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }
+      );
+      const parsed = await aiRes.json();
+      if (aiRes.ok && parsed?.candidates?.[0]?.content?.parts?.[0]?.text) {
+        aiData = parsed;
+        break;
+      }
+      lastError = parsed?.error?.message || `HTTP ${aiRes.status} (${model})`;
     }
 
-    const rawReply = aiData?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '';
+    if (!aiData) {
+      return res.status(502).json({ error: lastError });
+    }
+
+    const rawReply = aiData.candidates[0].content.parts[0].text.trim();
     const handoff = rawReply.startsWith('[HANDOFF_ADMIN]');
     const reply = handoff
       ? rawReply.replace('[HANDOFF_ADMIN]', '').trim() ||
         `Baik Kak, pesan Anda kami teruskan ke Admin ${businessName}. Asisten AI otomatis nonaktif selama 2 hari agar Admin dapat melayani Anda langsung.`
-      : rawReply || 'Maaf Kak, bisa diulangi pertanyaannya?';
+      : rawReply;
 
     return res.status(200).json({ reply, handoff });
   } catch (err) {
