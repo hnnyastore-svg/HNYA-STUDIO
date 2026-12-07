@@ -1,25 +1,19 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hnyya Studio — Spesialis AI WhatsApp Bot Otomatis</title>
+  <title>Hnyya Studio — Jasa AI WhatsApp Bot Otomatis untuk Bisnis</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
-            display: ['Inter', 'sans-serif']
-          },
-          colors: {
-            studioDark: '#090d16',
-            studioCard: '#111827',
-            studioBlue: '#2563eb'
+            sans: ['Plus Jakarta Sans', 'sans-serif']
           }
         }
       }
@@ -28,557 +22,439 @@
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #090d16;
-      color: #f8fafc;
-    }
-    h1, h2, h3, .headline {
-      font-family: 'Inter', sans-serif;
-      letter-spacing: -0.025em;
-    }
-    .grid-bg {
-      background-image:
-        linear-gradient(to right, rgba(59, 130, 246, 0.07) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(59, 130, 246, 0.07) 1px, transparent 1px);
-      background-size: 36px 36px;
+      background-color: #0b0f17;
+      color: #f1f5f9;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-blue-600 selection:text-white">
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 
-  <!-- NAVBAR -->
-  <header class="sticky top-0 z-40 bg-studioDark/85 backdrop-blur-md border-b border-slate-800/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-extrabold text-sm text-white">H</div>
-        <div>
-          <span class="headline font-bold text-base tracking-tight text-white">HNYYA STUDIO</span>
-          <span class="hidden sm:inline-block ml-2 text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800/60">AI WhatsApp Automation</span>
+  <!-- NAVBAR BERSIH -->
+  <header class="sticky top-0 z-40 bg-[#0b0f17]/90 backdrop-blur-md border-b border-slate-800/70">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center font-extrabold text-sm text-emerald-400">
+          H
         </div>
-      </div>
+        <span class="font-bold text-base tracking-tight text-white">Hnyya Studio</span>
+      </a>
 
-      <div class="flex items-center gap-2 p-1 rounded-xl bg-slate-900 border border-slate-800 text-xs font-semibold">
-        <button id="tabLanding" type="button" onclick="switchView('landing')" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white transition">
-          Demo &amp; Paket AI Bot
-        </button>
-        <button id="tabDashboard" type="button" onclick="switchView('dashboard')" class="px-3.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition">
-          Panel Bot Klien
-        </button>
-      </div>
+      <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-slate-400">
+        <a href="#demo" class="hover:text-white transition">Coba Live Demo AI</a>
+        <a href="#keunggulan" class="hover:text-white transition">Keunggulan</a>
+        <a href="#harga" class="hover:text-white transition">Daftar Harga</a>
+      </nav>
+
+      <a href="https://wa.me/6285885051906?text=Halo%20Hnyya%20Studio,%20saya%20ingin%20konsultasi%20pembuatan%20AI%20WhatsApp%20Bot" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white transition">
+        Konsultasi Gratis
+      </a>
     </div>
   </header>
 
-  <!-- ==================== VIEW 1: INTERACTIVE DEMO SHOWCASE & PAKET AI WA BOT ==================== -->
-  <main id="viewLanding" class="grid-bg">
-
-    <!-- DEMO SHOWCASE UTAMA (UNTUK PRESENTASI LANGSUNG KE KONSUMEN) -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-14">
-      <div class="max-w-3xl space-y-3 mb-8">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/80 border border-blue-800/70 text-xs font-semibold text-blue-300">
-          Zero-Log Privacy &bull; Auto-Handoff Admin 48 Jam
-        </div>
-        <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight">
-          Asisten CS <span class="text-blue-500">AI WhatsApp Bot</span> yang Siap Balas Chat 24 Jam Nonstop.
-        </h1>
-        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-          Uji langsung simulasi percakapan di bawah ini untuk melihat bagaimana AI menjawab pertanyaan produk, menangani reservasi, menjaga privasi chat (Zero-Log), hingga otomatis berhenti 2 hari saat pelanggan meminta bicara dengan admin manusia.
-        </p>
+  <!-- HERO SECTION -->
+  <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-12">
+    <div class="max-w-3xl space-y-5">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-xs font-medium text-emerald-400">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        Zero-Log Privacy &bull; Auto-Handoff Admin 48 Jam di Semua Paket
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <!-- KIRI: PEMILIH SKENARIO BISNIS & KEUNGGULAN -->
-        <div class="lg:col-span-5 flex flex-col justify-between space-y-5">
-          <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-5 space-y-3">
-            <div class="text-xs font-bold uppercase tracking-wider text-blue-400">1. Pilih Contoh Bisnis Demo</div>
-            <p class="text-xs text-slate-400">Klik salah satu jenis usaha untuk melihat gaya jawaban AI sesuai bidang bisnis calon klien:</p>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.15]">
+        Balas Chat Pelanggan di WhatsApp Lebih Cepat, Cerdas, &amp; Tanpa Begadang.
+      </h1>
 
-            <div class="grid grid-cols-1 gap-2.5 pt-1">
-              <button type="button" id="scenBtn-toko" onclick="setScenario('toko')" class="text-left p-3.5 rounded-xl bg-blue-950/60 border border-blue-600 transition">
-                <div class="text-xs font-bold text-white">Online Shop / Fashion &amp; Katalog</div>
-                <div class="text-[11px] text-slate-300 mt-0.5">Jawab harga produk, cek ukuran/varian, ongkir, &amp; format order.</div>
-              </button>
+      <p class="text-sm sm:text-base text-slate-400 leading-relaxed max-w-2xl">
+        Hnyya Studio membangun asisten AI langsung di nomor WhatsApp bisnis Anda. Mampu menjawab harga, stok, hingga memandu format order dalam hitungan detik—dengan standar privasi <strong>Zero-Log</strong> dan jeda otomatis 2 hari saat pelanggan meminta bicara dengan admin manusia.
+      </p>
 
-              <button type="button" id="scenBtn-klinik" onclick="setScenario('klinik')" class="text-left p-3.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 transition">
-                <div class="text-xs font-bold text-white">Klinik / Salon / Studio Reservasi</div>
-                <div class="text-[11px] text-slate-400 mt-0.5">Info daftar treatment, jam praktik, lokasi, &amp; panduan booking jadwal.</div>
-              </button>
-
-              <button type="button" id="scenBtn-jasa" onclick="setScenario('jasa')" class="text-left p-3.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 transition">
-                <div class="text-xs font-bold text-white">Jasa / Bengkel / Layanan Servis</div>
-                <div class="text-[11px] text-slate-400 mt-0.5">Estimasi biaya layanan, syarat garansi, &amp; pengalihan keluhan ke admin.</div>
-              </button>
-            </div>
-          </div>
-
-          <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-5 space-y-3 text-xs">
-            <div class="font-bold text-white">Kenapa Klien Memilih Bot Hnyya Studio?</div>
-            <ul class="space-y-2 text-slate-300">
-              <li><strong class="text-blue-400">100% Zero-Log Privasi:</strong> Isi chat &amp; nomor pembeli tidak disimpan di database kami.</li>
-              <li><strong class="text-emerald-400">Auto-Handoff 2 Hari:</strong> Saat pembeli minta admin asli, AI otomatis diam 48 jam agar chat tidak tabrakan.</li>
-              <li><strong class="text-white">Bebas Edit Materi:</strong> Daftar harga &amp; SOP jawaban bisa diperbarui kapan saja.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- KANAN: JENDELA SIMULASI WHATSAPP INTERAKTIF -->
-        <div class="lg:col-span-7 flex flex-col">
-          <div class="flex-1 rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden shadow-2xl flex flex-col">
-            <!-- HEADER WHATSAPP MOCKUP -->
-            <div class="px-4 py-3.5 bg-[#111b21] border-b border-slate-800 flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-full bg-emerald-600 flex items-center justify-center font-bold text-xs text-white">CS</div>
-                <div>
-                  <div id="simBizTitle" class="text-xs sm:text-sm font-bold text-white">Aura Boutique Official (AI Bot)</div>
-                  <div id="simStatusBadge" class="text-[11px] text-emerald-400">Online • Otomatis Membalas</div>
-                </div>
-              </div>
-              <button type="button" onclick="resetSimulator()" class="text-[11px] px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium">
-                Reset Chat
-              </button>
-            </div>
-
-            <!-- AREA CHAT -->
-            <div id="simChatBox" class="p-4 sm:p-5 flex-1 min-h-[300px] max-h-[360px] overflow-y-auto space-y-3 text-xs bg-[#0b141a]"></div>
-
-            <!-- TOMBOL PERTANYAAN CEPAT SESUAI SKENARIO -->
-            <div class="px-3.5 pt-2.5 pb-1.5 bg-[#111b21] border-t border-slate-800/80">
-              <div class="text-[10px] text-slate-400 mb-1.5">Klik contoh pertanyaan pelanggan di bawah untuk uji respon AI:</div>
-              <div id="simQuickPrompts" class="flex flex-wrap gap-1.5 text-[11px]"></div>
-            </div>
-
-            <!-- INPUT CHAT MANUAL -->
-            <form onsubmit="sendSimChat(event)" class="p-3 bg-[#111b21] flex gap-2">
-              <input id="simInput" type="text" required placeholder="Atau ketik pesan uji coba bebas di sini..." class="flex-1 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-blue-500" />
-              <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white">
-                Kirim
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAKET KHUSUS AI WHATSAPP BOT -->
-    <section id="paket" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-slate-800/80">
-      <div class="mb-8">
-        <h2 class="text-2xl sm:text-3xl font-bold text-white">Paket AI WhatsApp Bot</h2>
-        <p class="text-xs sm:text-sm text-slate-400 mt-1">Pilih paket otomatisasi chat WhatsApp sesuai skala pertanyaan pelanggan bisnis Anda.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- PAKET 1 -->
-        <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-6 flex flex-col justify-between space-y-6">
-          <div class="space-y-3">
-            <span class="text-xs font-semibold text-blue-400">STARTER BOT</span>
-            <h3 class="text-xl font-bold text-white">AI WA Basic CS</h3>
-            <div class="text-2xl font-extrabold text-white">Rp 450.000 <span class="text-xs font-normal text-slate-400">/ setup</span></div>
-            <ul class="space-y-2 text-xs text-slate-300 pt-2">
-              <li>&bull; 1 Nomor WhatsApp Bisnis (Fonnte / Wablas)</li>
-              <li>&bull; Input FAQ, daftar harga, &amp; info jam operasional</li>
-              <li>&bull; Zero-Log Chat (privasi pelanggan 100% aman)</li>
-              <li>&bull; 1x revisi materi jawaban setelah aktif</li>
-            </ul>
-          </div>
-          <a href="https://wa.me/6285885051906?text=Halo%20Hnyya%20Studio,%20saya%20mau%20pesan%20Paket%20AI%20WA%20Basic%20CS" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-center text-xs font-semibold text-white">
-            Pilih Starter Bot
-          </a>
-        </div>
-
-        <!-- PAKET 2 -->
-        <div class="rounded-2xl bg-slate-900 border-2 border-blue-600 p-6 flex flex-col justify-between space-y-6">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-blue-400">PALING DIMINATI</span>
-              <span class="text-[10px] px-2 py-0.5 rounded bg-blue-600 text-white font-bold">AUTO-HANDOFF</span>
-            </div>
-            <h3 class="text-xl font-bold text-white">AI WA Pro + Admin Handoff</h3>
-            <div class="text-2xl font-extrabold text-white">Rp 750.000 <span class="text-xs font-normal text-slate-400">/ setup</span></div>
-            <ul class="space-y-2 text-xs text-slate-300 pt-2">
-              <li>&bull; Semua fitur Paket Basic CS</li>
-              <li>&bull; Auto-Handoff Admin (AI jeda otomatis 2 hari)</li>
-              <li>&bull; Notifikasi langsung ke WA Admin saat eskalasi</li>
-              <li>&bull; Prompt terstruktur untuk closing &amp; format order</li>
-            </ul>
-          </div>
-          <a href="https://wa.me/6285885051906?text=Halo%20Hnyya%20Studio,%20saya%20mau%20pesan%20Paket%20AI%20WA%20Pro%20+%20Admin%20Handoff" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-center text-xs font-semibold text-white">
-            Pilih AI WA Pro
-          </a>
-        </div>
-
-        <!-- PAKET 3 -->
-        <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-6 flex flex-col justify-between space-y-6">
-          <div class="space-y-3">
-            <span class="text-xs font-semibold text-cyan-400">MULTI-ADMIN</span>
-            <h3 class="text-xl font-bold text-white">AI WA Multi-Cabang</h3>
-            <div class="text-2xl font-extrabold text-white">Rp 1.250.000 <span class="text-xs font-normal text-slate-400">/ setup</span></div>
-            <ul class="space-y-2 text-xs text-slate-300 pt-2">
-              <li>&bull; Hingga 3 nomor WhatsApp cabang berbeda</li>
-              <li>&bull; Knowledge base &amp; harga khusus tiap cabang</li>
-              <li>&bull; Auto-Handoff Admin 2 hari + Zero-Log privasi</li>
-              <li>&bull; Prioritas update materi &amp; konsultasi alur CS</li>
-            </ul>
-          </div>
-          <a href="https://wa.me/6285885051906?text=Halo%20Hnyya%20Studio,%20saya%20mau%20konsultasi%20Paket%20AI%20WA%20Multi-Cabang" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-center text-xs font-semibold text-white">
-            Konsultasi Multi-Cabang
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ==================== VIEW 2: DASHBOARD KONFIGURASI BOT KLIEN (ZERO-LOG) ==================== -->
-  <section id="viewDashboard" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-    <div id="dashLoginBox" class="max-w-md mx-auto rounded-2xl bg-slate-900 border border-slate-800 p-6 space-y-4">
-      <h2 class="text-xl font-bold text-white">Login Panel Hnyya Studio</h2>
-      <p class="text-xs text-slate-400">Masuk untuk mengelola konfigurasi AI WhatsApp Bot klien, token gateway, dan knowledge base.</p>
-      <form onsubmit="loginDashboard(event)" class="space-y-3 text-xs">
-        <div>
-          <label class="block font-semibold text-slate-300 mb-1">PIN Admin Studio</label>
-          <input id="adminPinInput" type="password" required placeholder="Masukkan PIN Owner" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white" />
-        </div>
-        <div id="pinErr" class="hidden text-red-400">PIN salah.</div>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 font-semibold text-white">Masuk Dashboard</button>
-      </form>
-    </div>
-
-    <div id="dashContent" class="hidden space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-slate-900 border border-slate-800 p-5">
-        <div>
-          <h2 class="text-xl font-bold text-white">Manajemen AI WhatsApp Bot Klien</h2>
-          <p class="text-xs text-slate-400 mt-0.5">
-            Webhook URL: <code class="text-blue-400">https://hnyastudio.vercel.app/api/webhook</code> &bull; Mode Privasi: <span class="text-emerald-400 font-semibold">Zero-Log Aktif</span>
-          </p>
-        </div>
-        <button type="button" onclick="logoutDashboard()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 self-start">
-          Keluar Panel
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <form onsubmit="saveClientBot(event)" class="lg:col-span-5 rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-4 text-xs">
-          <h3 class="font-bold text-sm text-white">Konfigurasi Bot Klien</h3>
-
-          <div>
-            <label class="block font-semibold text-slate-300 mb-1">Nama Bisnis Klien</label>
-            <input id="botClientName" type="text" required placeholder="Contoh: Klinik Kecantikan Aura" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" />
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block font-semibold text-slate-300 mb-1">Provider Gateway</label>
-              <select id="botProvider" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white">
-                <option value="fonnte">Fonnte</option>
-                <option value="wablas">Wablas</option>
-              </select>
-            </div>
-            <div>
-              <label class="block font-semibold text-slate-300 mb-1">No. WA Bot (628...)</label>
-              <input id="botDeviceNumber" type="text" required placeholder="6281234567890" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block font-semibold text-slate-300 mb-1">No. WA Notifikasi Admin Klien (Opsional)</label>
-            <input id="botAdminNotify" type="text" placeholder="6289876543210 (diberi tahu saat pelanggan minta admin)" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" />
-          </div>
-
-          <div>
-            <label class="block font-semibold text-slate-300 mb-1">API Token Gateway (Fonnte / Wablas)</label>
-            <input id="botGatewayToken" type="text" required placeholder="Tempel token device dari dashboard gateway" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white" />
-          </div>
-
-          <div>
-            <label class="block font-semibold text-slate-300 mb-1">Knowledge Base &amp; Instruksi AI</label>
-            <textarea id="botKnowledge" rows="5" required placeholder="Tulis daftar harga, jam buka, alamat, dan SOP jawaban..." class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white"></textarea>
-          </div>
-
-          <div class="flex items-center justify-between pt-1">
-            <label class="inline-flex items-center gap-2 text-slate-300 cursor-pointer">
-              <input id="botActive" type="checkbox" checked class="rounded bg-slate-950 border-slate-700 text-blue-600" />
-              <span>Bot Aktif Otomatis</span>
-            </label>
-            <button type="submit" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 font-semibold text-white">
-              Simpan &amp; Sinkronkan
-            </button>
-          </div>
-        </form>
-
-        <div class="lg:col-span-7 space-y-5">
-          <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-3">
-            <h3 class="font-bold text-sm text-white">Daftar Perangkat Bot Klien Terhubung</h3>
-            <div id="clientBotsList" class="space-y-3 text-xs"></div>
-          </div>
-
-          <div class="rounded-2xl bg-slate-900/70 border border-emerald-900/60 p-5 space-y-2 text-xs">
-            <div class="font-bold text-emerald-400">Standar Privasi &amp; Auto-Handoff 2 Hari Aktif</div>
-            <p class="text-slate-300 leading-relaxed">
-              Sistem tidak menyimpan isi percakapan maupun nomor pribadi pelanggan klien Anda ke database. Ketika pelanggan meminta berbicara langsung dengan admin manusia, AI otomatis menonaktifkan dirinya untuk nomor pelanggan tersebut (disimpan sebagai SHA-256 hash anonim) selama <strong>48 jam (2 hari)</strong>, lalu aktif kembali secara otomatis setelahnya.
-            </p>
-          </div>
-        </div>
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <a href="#demo" class="px-5 py-3 rounded-xl bg-white hover:bg-slate-200 text-slate-950 text-xs sm:text-sm font-bold transition">
+          Uji Coba AI Sekarang
+        </a>
+        <a href="#harga" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 text-xs sm:text-sm font-semibold transition">
+          Lihat Paket &amp; Harga
+        </a>
       </div>
     </div>
   </section>
 
+  <!-- LIVE AI DEMO SECTION -->
+  <section id="demo" class="max-w-6xl mx-auto px-5 sm:px-8 py-12 border-t border-slate-800/70">
+    <div class="mb-8 space-y-2">
+      <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Simulasi Live AI WhatsApp Bot</h2>
+      <p class="text-xs sm:text-sm text-slate-400">
+        Pilih salah satu contoh usaha di bawah, atau <strong>edit langsung daftar harga &amp; info bisnisnya</strong> untuk melihat bagaimana AI menjawab pertanyaan pelanggan secara real-time.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+      <button type="button" id="tpl-fashion" onclick="selectTemplate('fashion')" class="text-left p-4 rounded-xl bg-slate-900 border border-emerald-500/60 transition">
+        <div class="text-xs font-bold text-white">1. Online Shop &amp; Fashion</div>
+        <div class="text-[11px] text-slate-400 mt-1">Katalog pakaian, pilihan ukuran, harga, &amp; format order.</div>
+      </button>
+
+      <button type="button" id="tpl-klinik" onclick="selectTemplate('klinik')" class="text-left p-4 rounded-xl bg-slate-900/50 border border-slate-800 hover:border-slate-700 transition">
+        <div class="text-xs font-bold text-white">2. Klinik Kecantikan &amp; Salon</div>
+        <div class="text-[11px] text-slate-400 mt-1">Daftar treatment, tarif, jam praktik, &amp; reservasi jadwal.</div>
+      </button>
+
+      <button type="button" id="tpl-jasa" onclick="selectTemplate('jasa')" class="text-left p-4 rounded-xl bg-slate-900/50 border border-slate-800 hover:border-slate-700 transition">
+        <div class="text-xs font-bold text-white">3. Jasa Servis &amp; Bengkel</div>
+        <div class="text-[11px] text-slate-400 mt-1">Estimasi biaya layanan, garansi, &amp; keluhan teknis.</div>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div class="lg:col-span-5 rounded-2xl bg-[#111722] border border-slate-800/90 p-5 flex flex-col justify-between space-y-4">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-200">Data Bisnis Demo (Bisa Diedit)</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">Live AI Connected</span>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Nama Usaha</label>
+            <input id="demoBizName" type="text" oninput="syncDemoHeader()" class="w-full px-3.5 py-2 rounded-xl bg-[#0b0f17] border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-medium text-slate-400 mb-1">Daftar Harga, Produk &amp; SOP Jawaban AI</label>
+            <textarea id="demoKnowledge" rows="9" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b0f17] border border-slate-800 text-xs text-slate-200 leading-relaxed focus:outline-none focus:border-emerald-500"></textarea>
+          </div>
+        </div>
+
+        <div class="pt-1 flex items-center justify-between gap-3">
+          <span class="text-[11px] text-slate-400">Ubah teks di atas, lalu langsung tes chat di sebelah kanan.</span>
+          <button type="button" onclick="resetDemoChat()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 shrink-0">
+            Reset Chat
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 rounded-2xl bg-[#111722] border border-slate-800/90 overflow-hidden flex flex-col shadow-xl">
+        <div class="px-4 py-3.5 bg-[#161e2c] border-b border-slate-800 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-emerald-600/20 border border-emerald-500/40 flex items-center justify-center font-bold text-xs text-emerald-400">
+              AI
+            </div>
+            <div>
+              <div id="chatHeaderTitle" class="text-xs sm:text-sm font-bold text-white">Aura Boutique Official</div>
+              <div id="chatHeaderStatus" class="text-[11px] text-emerald-400">AI CS Aktif • Siap Menjawab</div>
+            </div>
+          </div>
+          <span class="text-[10px] px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-400">
+            Zero-Log Mode
+          </span>
+        </div>
+
+        <div id="demoChatMessages" class="p-4 sm:p-5 flex-1 min-h-[300px] max-h-[360px] overflow-y-auto space-y-3 text-xs bg-[#0c121c]"></div>
+
+        <div class="px-4 pt-2.5 pb-1.5 bg-[#161e2c] border-t border-slate-800/80">
+          <div id="demoQuickChips" class="flex flex-wrap gap-1.5 text-[11px]"></div>
+        </div>
+
+        <form onsubmit="submitDemoMessage(event)" class="p-3 bg-[#161e2c] flex gap-2">
+          <input id="demoUserInput" type="text" required placeholder="Ketik pertanyaan pelanggan di sini..." class="flex-1 px-4 py-2.5 rounded-xl bg-[#0b0f17] border border-slate-800 text-xs text-white focus:outline-none focus:border-emerald-500" />
+          <button id="demoSendBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-xs font-semibold text-white transition">
+            Kirim
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEUNGGULAN UTAMA -->
+  <section id="keunggulan" class="max-w-6xl mx-auto px-5 sm:px-8 py-14 border-t border-slate-800/70">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="rounded-2xl bg-[#111722] border border-slate-800/80 p-6 space-y-2.5">
+        <div class="text-xs font-bold text-emerald-400">PRIVASI DATA TERJAGA</div>
+        <h3 class="text-base font-bold text-white">Arsitektur Zero-Log Chat</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Isi percakapan maupun nomor pribadi pelanggan Anda tidak pernah disimpan di server kami. Semua pesan diproses seketika dan langsung diteruskan.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-[#111722] border border-slate-800/80 p-6 space-y-2.5">
+        <div class="text-xs font-bold text-emerald-400">STANDAR DI SEMUA PAKET</div>
+        <h3 class="text-base font-bold text-white">Auto-Handoff Admin 48 Jam</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Saat pelanggan mengetik <em>"bicara dengan admin"</em>, bot otomatis berhenti selama 2 hari khusus untuk nomor tersebut agar admin manusia bisa mengambil alih tanpa bentrok.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-[#111722] border border-slate-800/80 p-6 space-y-2.5">
+        <div class="text-xs font-bold text-emerald-400">TANPA GANTI NOMOR</div>
+        <h3 class="text-base font-bold text-white">Pakai Nomor WA Bisnis Anda</h3>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Terhubung langsung ke nomor WhatsApp yang sudah dikenal pelanggan Anda melalui gateway resmi (Fonnte atau Wablas), tetap bisa dibuka di HP seperti biasa.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAFTAR HARGA -->
+  <section id="harga" class="max-w-6xl mx-auto px-5 sm:px-8 py-14 border-t border-slate-800/70">
+    <div class="max-w-2xl mb-10 space-y-2">
+      <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Paket Layanan AI WhatsApp Bot</h2>
+      <p class="text-xs sm:text-sm text-slate-400">
+        Semua paket sudah termasuk <strong>Zero-Log Privacy</strong>, <strong>Auto-Handoff Admin 48 Jam</strong>, serta <strong>gratis pemeliharaan bulan pertama</strong>. Biaya gateway WA (Fonnte/Wablas) memakai akun milik klien sendiri.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+      <!-- PAKET 1 -->
+      <div class="rounded-2xl bg-[#111722] border border-slate-800 p-6 flex flex-col justify-between space-y-6">
+        <div class="space-y-4">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Starter AI CS</span>
+            <h3 class="text-lg font-bold text-white mt-1">UMKM &amp; Toko Online</h3>
+          </div>
+          <div>
+            <div class="text-3xl font-extrabold text-white">Rp 299.000</div>
+            <div class="text-xs text-slate-400 mt-1">Biaya setup awal &bull; Lanjut Rp 99.000/bulan</div>
+          </div>
+          <ul class="space-y-2.5 text-xs text-slate-300 pt-2 border-t border-slate-800/80">
+            <li>&bull; 1 Nomor WhatsApp Bisnis (Fonnte / Wablas)</li>
+            <li>&bull; <strong>Zero-Log Privacy</strong> &amp; <strong>Auto-Handoff Admin 48 Jam</strong></li>
+            <li>&bull; Input daftar harga, FAQ, jam buka &amp; lokasi</li>
+            <li>&bull; 1x pembaruan materi/harga setiap bulan</li>
+          </ul>
+        </div>
+        <a href="https://wa.me/6285885051906?text=Halo%20Hnyya%20Studio,%20saya%20tertarik%20Paket%20Starter%20AI%20CS%20(Setup%20299rb)" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-center text-xs font-semibold text-white transition">
+          Pesan Paket Starter
+        </a>
+      </div>
+
+      <!-- PAKET 2 (NILAI TAMBAH LEBIH UNTUK PAKET MENENGAH) -->
+      <div class="rounded-2xl bg-[#131b29] border-2 border-emerald-500/70 p-6 flex flex-col justify-between space-y-6">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">Pro Business</span>
+            <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">Paling Laris</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-white">Smart Closing &amp; Alert Admin</h3>
+          </div>
+          <div>
+            <div class="text-3xl font-extrabold text-white">Rp 499.000</div>
+            <div class="text-xs text-slate-400 mt-1">Biaya setup awal &bull; Lanjut Rp 149.000/bulan</div>
+          </div>
+          <ul class="space-y-2.5 text-xs text-slate-300 pt-2 border-t border-slate-800/80">
+            <li>&bull; Semua fitur Paket Starter AI CS</li>
+            <li>&bull; <strong>Notifikasi Eskalasi Instan ke WA Admin</strong> saat pelanggan minta bantuan manusia</li>
+            <li>&bull; <strong>Smart Order &amp; Booking Flow</strong> (AI memandu format order/jadwal langkah demi langkah)</li>
+            <li>&bull; <strong>Persona &amp; Gaya Bahasa Custom</strong> sesuai karakter brand</li>
+            <li>&bull; 4x update katalog, promo &amp; harga per bulan</li>
+          </ul>
+        </div>
+        <a href="https://wa.me/6285885051906?text=Halo%20Hnyya%20Studio,%20saya%20tertarik%20Paket%20Pro%20Business%20(Setup%20499rb)" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-center text-xs font-bold text-white transition">
+          Pesan Paket Pro Business
+        </a>
+      </div>
+
+      <!-- PAKET 3 -->
+      <div class="rounded-2xl bg-[#111722] border border-slate-800 p-6 flex flex-col justify-between space-y-6">
+        <div class="space-y-4">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Multi-Cabang</span>
+            <h3 class="text-lg font-bold text-white mt-1">Klinik, Agen &amp; Instansi</h3>
+          </div>
+          <div>
+            <div class="text-3xl font-extrabold text-white">Rp 899.000</div>
+            <div class="text-xs text-slate-400 mt-1">Biaya setup awal &bull; Lanjut Rp 249.000/bulan</div>
+          </div>
+          <ul class="space-y-2.5 text-xs text-slate-300 pt-2 border-t border-slate-800/80">
+            <li>&bull; Hingga 3 Nomor WhatsApp cabang berbeda</li>
+            <li>&bull; Knowledge base &amp; SOP terpisah tiap cabang</li>
+            <li>&bull; Semua fitur Pro Business + Notif Admin per cabang</li>
+            <li>&bull; Prioritas dukungan teknis &amp; revisi alur CS</li>
+          </ul>
+        </div>
+        <a href="https://wa.me/6285885051906?text=Halo%20Hnyya%20Studio,%20saya%20ingin%20konsultasi%20Paket%20Multi-Cabang%20(Setup%20899rb)" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-center text-xs font-semibold text-white transition">
+          Konsultasi Multi-Cabang
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800/70 py-8 mt-6">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div>&copy; 2026 Hnyya Studio. Solusi Otomasi Customer Service WhatsApp Berbasis AI.</div>
+      <div>Semarang, Indonesia &bull; WhatsApp: +62 858-8505-1906</div>
+    </div>
+  </footer>
+
   <script>
-    const FIREBASE_DB_URL = 'https://hnyastudio-default-rtdb.asia-southeast1.firebasedatabase.app/';
-    const OWNER_PIN = '050808';
+    const TEMPLATES = {
+      fashion: {
+        name: 'Aura Boutique Official',
+        knowledge: `Produk & Harga:
+- Gamis Silk Premium: Rp 245.000 (Ukuran S, M, L, XL | Warna: Sage, Mocca, Dusty Pink)
+- Tunik Linen Casual: Rp 165.000 (All size fit to XL | Warna: Broken White, Khaki)
+- Pashmina Ceruty Babydoll: Rp 45.000 (Beli 3 hanya Rp 120.000)
 
-    let studioBots = {};
-    let simPaused = false;
-    let currentScenario = 'toko';
-
-    const DEMO_SCENARIOS = {
-      toko: {
-        title: 'Aura Boutique Official (AI Bot)',
+Info Pengiriman & Jam Buka:
+- Pengiriman dari Semarang setiap Senin–Sabtu jam 16.00 WIB.
+- Pembayaran via Transfer Bank & QRIS.
+- Format Order: Nama Penerima, Alamat Lengkap, Nomor HP, dan Nama Produk + Ukuran.`,
         greeting: 'Halo Kak! Selamat datang di <strong>Aura Boutique</strong>. Ada yang bisa dibantu soal koleksi gamis/tunik terbaru, cek ukuran, atau cara order?',
-        prompts: [
-          { label: 'Daftar harga & stok?', text: 'Kak, gamis silk seri terbaru harganya berapa dan ready warna apa?' },
-          { label: 'Cara order?', text: 'Gimana cara format ordernya kak?' },
-          { label: 'Bicara dengan admin', text: 'Saya mau bicara dengan admin langsung', isAdmin: true }
-        ],
-        replies: [
-          {
-            keys: ['harga', 'gamis', 'stok', 'warna'],
-            answer: 'Untuk koleksi <strong>Gamis Silk Premium</strong> harga Rp 245.000 (ready ukuran S–XL, pilihan warna Sage, Mocca, dan Dusty Pink). Pengiriman dari Semarang setiap hari jam 16.00 WIB ya Kak!'
-          },
-          {
-            keys: ['order', 'format', 'pesan', 'beli'],
-            answer: 'Silakan kirim format berikut ya Kak:\n• Nama Penerima:\n• Alamat Lengkap:\n• Nama Produk & Ukuran:\nNanti langsung kami hitungkan total beserta ongkirnya.'
-          }
-        ],
-        fallback: 'Terima kasih Kak! Untuk katalog lengkap bisa cek highlight kami, atau ketik "bicara dengan admin" jika ingin dibantu langsung oleh tim kami.'
+        chips: [
+          'Harga gamis silk & warna apa aja yang ready?',
+          'Bisa kirim hari ini dari mana?',
+          'Saya mau bicara dengan admin'
+        ]
       },
       klinik: {
-        title: 'Nirmala Skin & Beauty Clinic (AI Bot)',
-        greeting: 'Selamat datang di <strong>Nirmala Skin Clinic</strong>. Silakan tanyakan daftar treatment facial, jadwal dokter, atau reservasi kunjungan.',
-        prompts: [
-          { label: 'Harga Facial Glowing?', text: 'Berapa biaya treatment Facial Glowing dan durasinya?' },
-          { label: 'Jam buka klinik?', text: 'Klinik buka hari apa saja dan jam berapa?' },
-          { label: 'Bicara dengan admin', text: 'Tolong hubungkan ke admin CS', isAdmin: true }
-        ],
-        replies: [
-          {
-            keys: ['facial', 'biaya', 'harga', 'treatment'],
-            answer: 'Treatment <strong>Signature Facial Glowing</strong> mulai Rp 199.000 (durasi ±60 menit, sudah termasuk konsultasi dokter dan masker nutrisi).'
-          },
-          {
-            keys: ['buka', 'jam', 'jadwal', 'lokasi'],
-            answer: 'Kami buka setiap <strong>Selasa – Minggu pukul 09.00 – 19.00 WIB</strong> (Senin libur). Mau dibantu jadwalkan slot untuk hari apa Kak?'
-          }
-        ],
-        fallback: 'Baik Kak, informasi treatment sudah kami catat. Jika ingin konsultasi kondisi kulit langsung dengan tim kami, ketik "bicara dengan admin".'
+        name: 'Nirmala Skin & Beauty Clinic',
+        knowledge: `Daftar Treatment & Tarif:
+- Signature Facial Glowing: Rp 199.000 (Durasi 60 menit, termasuk konsultasi dokter)
+- Acne Peeling Treatment: Rp 275.000 (Mengatasi jerawat aktif & bekas kemerahan)
+- Laser Brightening: Rp 450.000 (Mencerahkan wajah kusam & flek ringan)
+
+Jam Operasional & Reservasi:
+- Buka Selasa – Minggu pukul 09.00 – 19.00 WIB (Senin libur).
+- Alamat: Jl. Pandanaran No. 45, Semarang.
+- Syarat booking: Sebutkan Nama, Pilihan Treatment, dan Hari/Jam kedatangan.`,
+        greeting: 'Selamat datang di <strong>Nirmala Skin Clinic</strong>. Silakan tanyakan daftar treatment, harga, atau jadwal reservasi kunjungan ya Kak.',
+        chips: [
+          'Berapa harga Facial Glowing?',
+          'Hari Senin klinik buka jam berapa?',
+          'Tolong hubungkan ke admin CS'
+        ]
       },
       jasa: {
-        title: 'Prima Tech & AC Service (AI Bot)',
-        greeting: 'Halo! Dengan <strong>Prima Tech Service</strong>. Butuh bantuan cuci AC, isi freon, atau jadwal teknisi ke rumah?',
-        prompts: [
-          { label: 'Biaya cuci AC?', text: 'Berapa biaya cuci AC split 1 PK?' },
-          { label: 'Ada garansi?', text: 'Apakah pengerjaannya ada garansi?' },
-          { label: 'Bicara dengan admin', text: 'Mau chat admin asli dong', isAdmin: true }
-        ],
-        replies: [
-          {
-            keys: ['cuci', 'biaya', 'harga', 'pk', 'freon'],
-            answer: 'Biaya <strong>Cuci AC Split (0.5 – 1 PK)</strong> adalah Rp 75.000/unit. Jika sekalian tambah freon R32 mulai Rp 150.000. Teknisi siap datang sesuai jadwal Anda.'
-          },
-          {
-            keys: ['garansi', 'rusak', 'bocor'],
-            answer: 'Setiap pengerjaan cuci maupun perbaikan unit mendapatkan <strong>garansi layanan 14 hari</strong> bebas biaya kunjungan ulang jika masih bermasalah.'
-          }
-        ],
-        fallback: 'Siap Pak/Bu, silakan informasikan keluhan unit dan alamat kecamatan Anda, atau ketik "bicara dengan admin" untuk penjadwalan cepat.'
+        name: 'Prima Tech & AC Service',
+        knowledge: `Daftar Layanan & Estimasi Biaya:
+- Cuci AC Split (0.5 – 1 PK): Rp 75.000 / unit
+- Cuci AC Split (1.5 – 2 PK): Rp 95.000 / unit
+- Tambah Freon R32 / R410A: Mulai Rp 150.000
+- Bongkar Pasang AC Split: Rp 350.000 / unit
+
+Ketentuan Layanan:
+- Melayani area Semarang Kota & sekitarnya setiap hari pukul 08.00 – 17.00 WIB.
+- Garansi pengerjaan & kebocoran selama 14 hari sejak tanggal servis.`,
+        greeting: 'Halo! Dengan <strong>Prima Tech Service</strong>. Butuh bantuan cuci AC, isi freon, atau jadwal teknisi ke lokasi?',
+        chips: [
+          'Biaya cuci AC 1 PK berapa?',
+          'Apakah ada garansi servis?',
+          'Mau chat admin asli dong'
+        ]
       }
     };
 
-    function setScenario(key) {
-      currentScenario = key;
-      ['toko', 'klinik', 'jasa'].forEach(k => {
-        const btn = document.getElementById(`scenBtn-${k}`);
-        btn.className = k === key
-          ? 'text-left p-3.5 rounded-xl bg-blue-950/60 border border-blue-600 transition'
-          : 'text-left p-3.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 transition';
+    let demoPaused = false;
+
+    function selectTemplate(key) {
+      ['fashion', 'klinik', 'jasa'].forEach(k => {
+        const el = document.getElementById(`tpl-${k}`);
+        el.className = k === key
+          ? 'text-left p-4 rounded-xl bg-slate-900 border border-emerald-500/60 transition'
+          : 'text-left p-4 rounded-xl bg-slate-900/50 border border-slate-800 hover:border-slate-700 transition';
       });
-      resetSimulator();
-    }
 
-    function resetSimulator() {
-      simPaused = false;
-      const sc = DEMO_SCENARIOS[currentScenario];
-      document.getElementById('simBizTitle').textContent = sc.title;
-      document.getElementById('simStatusBadge').textContent = 'Online • Otomatis Membalas';
-      document.getElementById('simStatusBadge').className = 'text-[11px] text-emerald-400';
+      const tpl = TEMPLATES[key];
+      document.getElementById('demoBizName').value = tpl.name;
+      document.getElementById('demoKnowledge').value = tpl.knowledge;
 
-      document.getElementById('simChatBox').innerHTML = `
-        <div class="bg-[#202c33] text-slate-100 p-3.5 rounded-2xl rounded-tl-none max-w-[85%] leading-relaxed shadow">
-          ${sc.greeting}
-        </div>
-      `;
-
-      document.getElementById('simQuickPrompts').innerHTML = sc.prompts.map(p => `
-        <button type="button" onclick="quickSimPrompt('${p.text.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg ${
-          p.isAdmin
-            ? 'bg-amber-950/80 border border-amber-800/60 text-amber-300'
-            : 'bg-slate-800 hover:bg-slate-700 text-slate-200'
-        }">
-          ${p.label}
+      document.getElementById('demoQuickChips').innerHTML = tpl.chips.map(c => `
+        <button type="button" onclick="sendQuickChip('${c.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-300 transition">
+          ${c}
         </button>
       `).join('');
+
+      resetDemoChat(tpl.greeting);
     }
 
-    function quickSimPrompt(text) {
-      document.getElementById('simInput').value = text;
-      sendSimChat(new Event('submit'));
+    function syncDemoHeader() {
+      const val = document.getElementById('demoBizName').value.trim();
+      document.getElementById('chatHeaderTitle').textContent = val || 'Bisnis Anda';
     }
 
-    function sendSimChat(e) {
+    function resetDemoChat(customGreeting) {
+      demoPaused = false;
+      syncDemoHeader();
+      document.getElementById('chatHeaderStatus').textContent = 'AI CS Aktif • Siap Menjawab';
+      document.getElementById('chatHeaderStatus').className = 'text-[11px] text-emerald-400';
+
+      const biz = document.getElementById('demoBizName').value.trim() || 'kami';
+      const greeting = customGreeting || `Halo Kak! Selamat datang di <strong>${biz}</strong>. Silakan tanyakan produk, harga, atau info layanan kami.`;
+
+      document.getElementById('demoChatMessages').innerHTML = `
+        <div class="bg-[#1b2434] text-slate-100 p-3.5 rounded-2xl rounded-tl-none max-w-[85%] leading-relaxed">
+          ${greeting}
+        </div>
+      `;
+    }
+
+    function sendQuickChip(text) {
+      document.getElementById('demoUserInput').value = text;
+      submitDemoMessage(new Event('submit'));
+    }
+
+    async function submitDemoMessage(e) {
       e.preventDefault();
-      const input = document.getElementById('simInput');
-      const box = document.getElementById('simChatBox');
+      const input = document.getElementById('demoUserInput');
+      const box = document.getElementById('demoChatMessages');
+      const btn = document.getElementById('demoSendBtn');
       const msg = input.value.trim();
       if (!msg) return;
 
-      box.innerHTML += `<div class="ml-auto bg-[#005c4b] text-white p-3.5 rounded-2xl rounded-tr-none max-w-[82%] leading-relaxed shadow">${msg}</div>`;
+      box.innerHTML += `<div class="ml-auto bg-emerald-700 text-white p-3.5 rounded-2xl rounded-tr-none max-w-[82%] leading-relaxed">${escapeHtml(msg)}</div>`;
       input.value = '';
       box.scrollTop = box.scrollHeight;
 
-      if (simPaused) {
-        setTimeout(() => {
-          box.innerHTML += `<div class="text-center text-[11px] text-amber-400/90 py-1.5">[AI nonaktif selama 2 hari untuk nomor ini — pesan diteruskan ke Admin manusia]</div>`;
-          box.scrollTop = box.scrollHeight;
-        }, 300);
-        return;
-      }
-
-      const lower = msg.toLowerCase();
-      const sc = DEMO_SCENARIOS[currentScenario];
-      let reply = sc.fallback;
-
-      if (lower.includes('admin') || lower.includes('cs') || lower.includes('manusia') || lower.includes('hubungkan')) {
-        simPaused = true;
-        document.getElementById('simStatusBadge').textContent = 'Dijeda 48 Jam (Mode Admin Manusia)';
-        document.getElementById('simStatusBadge').className = 'text-[11px] text-amber-400';
-        reply = 'Baik, pesan Anda kami teruskan ke Admin. Asisten otomatis dinonaktifkan sementara selama <strong>2 hari</strong> agar Admin dapat melayani Anda secara langsung.';
-      } else {
-        const matched = sc.replies.find(r => r.keys.some(k => lower.includes(k)));
-        if (matched) reply = matched.answer;
-      }
-
-      setTimeout(() => {
-        box.innerHTML += `<div class="bg-[#202c33] text-slate-100 p-3.5 rounded-2xl rounded-tl-none max-w-[85%] leading-relaxed shadow whitespace-pre-line">${reply}</div>`;
+      if (demoPaused) {
+        box.innerHTML += `<div class="text-center text-[11px] text-amber-400/90 py-1">[AI nonaktif 48 jam — chat dialihkan ke Admin manusia]</div>`;
         box.scrollTop = box.scrollHeight;
-      }, 420);
-    }
-
-    function switchView(target) {
-      const isLanding = target === 'landing';
-      document.getElementById('viewLanding').classList.toggle('hidden', !isLanding);
-      document.getElementById('viewDashboard').classList.toggle('hidden', isLanding);
-      document.getElementById('tabLanding').className = isLanding
-        ? 'px-3.5 py-1.5 rounded-lg bg-blue-600 text-white transition'
-        : 'px-3.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition';
-      document.getElementById('tabDashboard').className = !isLanding
-        ? 'px-3.5 py-1.5 rounded-lg bg-blue-600 text-white transition'
-        : 'px-3.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition';
-
-      if (!isLanding && sessionStorage.getItem('hnyya_studio_auth') === '1') {
-        document.getElementById('dashLoginBox').classList.add('hidden');
-        document.getElementById('dashContent').classList.remove('hidden');
-        loadStudioBots();
-      }
-    }
-
-    function loginDashboard(e) {
-      e.preventDefault();
-      const pin = document.getElementById('adminPinInput').value.trim();
-      if (pin !== OWNER_PIN) {
-        document.getElementById('pinErr').classList.remove('hidden');
         return;
       }
-      document.getElementById('pinErr').classList.add('hidden');
-      sessionStorage.setItem('hnyya_studio_auth', '1');
-      document.getElementById('dashLoginBox').classList.add('hidden');
-      document.getElementById('dashContent').classList.remove('hidden');
-      loadStudioBots();
-    }
 
-    function logoutDashboard() {
-      sessionStorage.removeItem('hnyya_studio_auth');
-      document.getElementById('dashContent').classList.add('hidden');
-      document.getElementById('dashLoginBox').classList.remove('hidden');
-    }
+      const typingId = 'typing-' + Date.now();
+      box.innerHTML += `<div id="${typingId}" class="bg-[#1b2434] text-slate-400 px-3.5 py-2.5 rounded-2xl rounded-tl-none w-fit">Mengetik...</div>`;
+      box.scrollTop = box.scrollHeight;
+      btn.disabled = true;
 
-    async function loadStudioBots() {
       try {
-        const clean = FIREBASE_DB_URL.replace(/\/$/, '');
-        const res = await fetch(`${clean}/hnyya_studio/bots.json?t=${Date.now()}`, { cache: 'no-store' });
-        studioBots = (await res.json()) || {};
-      } catch (e) {}
-      renderBotsList();
-    }
+        const res = await fetch('/api/demo', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: msg,
+            businessName: document.getElementById('demoBizName').value,
+            knowledge: document.getElementById('demoKnowledge').value
+          })
+        });
+        const data = await res.json();
+        document.getElementById(typingId)?.remove();
 
-    async function saveClientBot(e) {
-      e.preventDefault();
-      const device = document.getElementById('botDeviceNumber').value.replace(/[^0-9]/g, '');
-      const adminNotifyNumber = document.getElementById('botAdminNotify').value.replace(/[^0-9]/g, '');
-      const payload = {
-        clientName: document.getElementById('botClientName').value.trim(),
-        provider: document.getElementById('botProvider').value,
-        device,
-        adminNotifyNumber,
-        token: document.getElementById('botGatewayToken').value.trim(),
-        knowledge: document.getElementById('botKnowledge').value.trim(),
-        active: document.getElementById('botActive').checked,
-        updatedAt: new Date().toLocaleString('id-ID')
-      };
-
-      const clean = FIREBASE_DB_URL.replace(/\/$/, '');
-      await fetch(`${clean}/hnyya_studio/bots/${device}.json`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-
-      e.target.reset();
-      document.getElementById('botActive').checked = true;
-      await loadStudioBots();
-    }
-
-    async function deleteClientBot(device) {
-      const clean = FIREBASE_DB_URL.replace(/\/$/, '');
-      await fetch(`${clean}/hnyya_studio/bots/${device}.json`, { method: 'DELETE' });
-      await loadStudioBots();
-    }
-
-    function renderBotsList() {
-      const box = document.getElementById('clientBotsList');
-      const entries = Object.values(studioBots);
-      if (entries.length === 0) {
-        box.innerHTML = `<div class="p-3.5 rounded-xl bg-slate-950 text-slate-400">Belum ada perangkat bot klien yang dikonfigurasi.</div>`;
-        return;
+        if (!res.ok) {
+          box.innerHTML += `<div class="bg-red-950/70 border border-red-800/60 text-red-200 p-3 rounded-xl">Gagal memuat respon AI: ${escapeHtml(data.error || 'Coba lagi')}</div>`;
+        } else {
+          if (data.handoff) {
+            demoPaused = true;
+            document.getElementById('chatHeaderStatus').textContent = 'Dijeda 48 Jam (Mode Admin Manusia)';
+            document.getElementById('chatHeaderStatus').className = 'text-[11px] text-amber-400';
+          }
+          box.innerHTML += `<div class="bg-[#1b2434] text-slate-100 p-3.5 rounded-2xl rounded-tl-none max-w-[85%] leading-relaxed whitespace-pre-line">${escapeHtml(data.reply)}</div>`;
+        }
+      } catch (err) {
+        document.getElementById(typingId)?.remove();
+        box.innerHTML += `<div class="bg-red-950/70 text-red-200 p-3 rounded-xl">Koneksi terputus. Silakan coba lagi.</div>`;
+      } finally {
+        btn.disabled = false;
+        box.scrollTop = box.scrollHeight;
       }
-      box.innerHTML = entries.map(b => `
-        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-3">
-          <div class="space-y-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <strong class="text-white">${b.clientName}</strong>
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${b.active ? 'bg-emerald-950 text-emerald-400' : 'bg-slate-800 text-slate-400'}">
-                ${b.active ? 'Aktif' : 'Nonaktif'}
-              </span>
-              <span class="px-2 py-0.5 rounded text-[10px] bg-blue-950 text-blue-300 uppercase">${b.provider}</span>
-            </div>
-            <div class="text-slate-400">
-              No. Bot: <strong class="text-slate-200">${b.device}</strong>
-              ${b.adminNotifyNumber ? `&bull; Notif Admin: <strong class="text-slate-200">${b.adminNotifyNumber}</strong>` : ''}
-            </div>
-          </div>
-          <button type="button" onclick="deleteClientBot('${b.device}')" class="px-3 py-1.5 rounded-lg bg-red-950/70 border border-red-800/60 text-red-300 font-semibold shrink-0">
-            Hapus
-          </button>
-        </div>
-      `).join('');
     }
 
-    setScenario('toko');
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    selectTemplate('fashion');
   </script>
 </body>
 </html>
