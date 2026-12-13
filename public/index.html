@@ -10,11 +10,15 @@
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://hnyastudio.vercel.app/" />
 
+  <!-- Favicon Logo Hnya Studio -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='4' y='4' width='112' height='112' rx='28' fill='%230d131a' stroke='%232c3744' stroke-width='3'/%3E%3Cpath d='M33 28 H51 V52 L73 30 H87 V51 L67 70 H51 V76 L33 93 Z' fill='%2305b67a'/%3E%3Cpath d='M69 68 H87 V92 H69 Z' fill='%2310d990'/%3E%3Cpath d='M33 28 H51 V52 L33 68 Z' fill='%2310d990'/%3E%3C/svg%3E" />
+
   <!-- Open Graph / Social Media -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Hnya Studio — Jasa AI WhatsApp Bot &amp; Web Automation Bisnis" />
   <meta property="og:description" content="Otomatiskan chat pelanggan di WhatsApp 24/7 dengan AI berbahasa manusiawi, standar privasi Zero-Log, dan Auto-Handoff Admin 48 jam." />
   <meta property="og:url" content="https://hnyastudio.vercel.app/" />
+  <meta property="og:image" content="https://hnyastudio.vercel.app/logo.jpeg" />
   <meta property="og:site_name" content="Hnya Studio" />
 
   <!-- Schema.org Structured Data (SEO) -->
@@ -24,6 +28,7 @@
     "@type": "ProfessionalService",
     "name": "Hnya Studio",
     "url": "https://hnyastudio.vercel.app/",
+    "logo": "https://hnyastudio.vercel.app/logo.jpeg",
     "description": "Agensi otomasi AI Customer Service WhatsApp 24/7 dan pengembangan web portal bisnis.",
     "address": {
       "@type": "PostalAddress",
@@ -52,6 +57,7 @@
               deep: '#00407A',
               royal: '#064985',
               cyan: '#38BDF8',
+              emerald: '#10D990',
               gold: '#F59E0B'
             }
           }
@@ -65,8 +71,8 @@
       background-color: #060b14;
       color: #f1f5f9;
       background-image:
-        radial-gradient(circle at 15% 0%, rgba(0, 64, 122, 0.32) 0%, transparent 45%),
-        radial-gradient(circle at 85% 10%, rgba(6, 73, 133, 0.22) 0%, transparent 40%);
+        radial-gradient(circle at 15% 0%, rgba(0, 64, 122, 0.34) 0%, transparent 45%),
+        radial-gradient(circle at 85% 10%, rgba(6, 73, 133, 0.24) 0%, transparent 40%);
     }
     .glass-card {
       background: rgba(13, 21, 36, 0.78);
@@ -85,12 +91,18 @@
   <header class="sticky top-0 z-40 bg-[#060b14]/85 backdrop-blur-md border-b border-slate-800/80">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
       <a href="#" class="flex items-center gap-3 group">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#00407A] to-[#064985] border border-sky-400/30 flex items-center justify-center font-extrabold text-sm text-amber-400 shadow-md">
-          H
-        </div>
+        <!-- Logo Asli Hnya Studio (Vektor Presisi Tinggi) -->
+        <svg class="w-9 h-9 rounded-xl shadow-md shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Hnya Studio">
+          <rect x="2" y="2" width="116" height="116" rx="28" fill="#0D1219" stroke="#334155" stroke-width="2.5"/>
+          <path d="M35 28H53V53L35 70V28Z" fill="#0BB57D"/>
+          <path d="M53 53H69L87 35V53L69 70H53V53Z" fill="#059669"/>
+          <path d="M69 30L87 28V36L69 53V30Z" fill="#10D990"/>
+          <path d="M35 70L53 53V77L35 94V70Z" fill="#10D990"/>
+          <path d="M69 68H87V92H69V68Z" fill="#0BB57D"/>
+        </svg>
         <div class="flex flex-col">
-          <span class="font-bold text-base tracking-tight text-white leading-none">Hnya Studio</span>
-          <span class="text-[10px] text-sky-400/80 tracking-wider uppercase mt-0.5">AI &amp; Web Automation</span>
+          <span class="font-extrabold text-base tracking-wide text-white leading-none uppercase">HNYA <span class="font-medium text-slate-300">STUDIO</span></span>
+          <span class="text-[10px] text-sky-400/85 tracking-wider uppercase mt-1">AI &amp; Web Automation</span>
         </div>
       </a>
 
@@ -112,7 +124,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-8 space-y-6">
         <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#0b1628] border border-sky-500/25 text-xs font-medium text-sky-300">
-          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           Zero-Log Privacy &bull; Auto-Handoff Admin 48 Jam di Semua Paket
         </div>
 
@@ -152,8 +164,18 @@
       <div class="lg:col-span-4 hidden lg:block">
         <div class="glass-card rounded-2xl p-5 space-y-4 border-sky-400/20">
           <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-            <span class="text-xs font-bold text-white">Alur Kerja Hnya Studio</span>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 font-semibold">24/7 Aktif</span>
+            <div class="flex items-center gap-2.5">
+              <svg class="w-6 h-6 rounded-md" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="116" height="116" rx="28" fill="#0D1219" stroke="#334155" stroke-width="3"/>
+                <path d="M35 28H53V53L35 70V28Z" fill="#0BB57D"/>
+                <path d="M53 53H69L87 35V53L69 70H53V53Z" fill="#059669"/>
+                <path d="M69 30L87 28V36L69 53V30Z" fill="#10D990"/>
+                <path d="M35 70L53 53V77L35 94V70Z" fill="#10D990"/>
+                <path d="M69 68H87V92H69V68Z" fill="#0BB57D"/>
+              </svg>
+              <span class="text-xs font-bold text-white">Alur Kerja Hnya Studio</span>
+            </div>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-semibold">24/7 Aktif</span>
           </div>
           <div class="space-y-3 text-xs">
             <div class="p-3 rounded-xl bg-[#08101e] border border-slate-800/90">
@@ -231,9 +253,14 @@
       <div class="lg:col-span-7 glass-card rounded-2xl overflow-hidden flex flex-col shadow-2xl">
         <div class="px-4 py-3.5 bg-gradient-to-r from-[#00407A] to-[#064985] border-b border-sky-400/20 flex items-center justify-between">
           <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-slate-950/40 border border-amber-400/50 flex items-center justify-center font-bold text-xs text-amber-300">
-              AI
-            </div>
+            <svg class="w-9 h-9 rounded-full shadow" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="120" height="120" rx="60" fill="#0D1219"/>
+              <path d="M37 30H54V54L37 70V30Z" fill="#0BB57D"/>
+              <path d="M54 54H68L85 37V54L68 70H54V54Z" fill="#059669"/>
+              <path d="M68 32L85 30V38L68 54V32Z" fill="#10D990"/>
+              <path d="M37 70L54 54V76L37 92V70Z" fill="#10D990"/>
+              <path d="M68 68H85V90H68V68Z" fill="#0BB57D"/>
+            </svg>
             <div>
               <div id="chatHeaderTitle" class="text-xs sm:text-sm font-bold text-white">Aura Boutique Official</div>
               <div id="chatHeaderStatus" class="text-[11px] text-sky-200">AI CS Aktif &bull; Siap Menjawab</div>
@@ -423,14 +450,24 @@
   <!-- FOOTER -->
   <footer class="border-t border-slate-800/80 py-8 mt-6 bg-[#050911]">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-      <div>&copy; 2026 <strong class="text-white">Hnya Studio</strong>. Jasa Otomasi AI Customer Service WhatsApp &amp; Web Portal.</div>
+      <div class="flex items-center gap-3">
+        <svg class="w-7 h-7 rounded-lg shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="116" height="116" rx="28" fill="#0D1219" stroke="#334155" stroke-width="3"/>
+          <path d="M35 28H53V53L35 70V28Z" fill="#0BB57D"/>
+          <path d="M53 53H69L87 35V53L69 70H53V53Z" fill="#059669"/>
+          <path d="M69 30L87 28V36L69 53V30Z" fill="#10D990"/>
+          <path d="M35 70L53 53V77L35 94V70Z" fill="#10D990"/>
+          <path d="M69 68H87V92H69V68Z" fill="#0BB57D"/>
+        </svg>
+        <div>&copy; 2026 <strong class="text-white uppercase tracking-wide">Hnya Studio</strong>. Jasa Otomasi AI Customer Service WhatsApp &amp; Web Portal.</div>
+      </div>
       <div>Semarang, Jawa Tengah &bull; WhatsApp: <a href="https://wa.me/6285885051906" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">+62 858-8505-1906</a></div>
     </div>
   </footer>
 
   <!-- FLOATING WHATSAPP CTA -->
   <a href="https://wa.me/6285885051906?text=Halo%20Hnya%20Studio,%20saya%20baru%20lihat%20website%20Hnya%20Studio%20dan%20ingin%20tanya-tanya%20soal%20AI%20WA%20Bot." target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp Hnya Studio" class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-[#00407A] to-[#064985] hover:from-[#064985] hover:to-sky-600 border border-sky-300/40 text-white text-xs font-bold shadow-2xl transition">
-    <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
     <span>Tanya Admin WA</span>
   </a>
 
