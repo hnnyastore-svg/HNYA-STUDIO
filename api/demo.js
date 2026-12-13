@@ -22,15 +22,19 @@ export default async function handler(req, res) {
     const isFirstTurn = rawHistory.length === 0;
 
     const systemInstruction = [
-      `Kamu adalah asisten Customer Service WhatsApp resmi untuk "${businessName}".`,
-      'Jawab dalam bahasa Indonesia yang ramah, jelas, lengkap, dan natural seperti chat WhatsApp.',
+      `Kamu adalah admin Customer Service WhatsApp manusiawi dan ramah untuk "${businessName}".`,
+      'GAYA BAHASA WAJIB:',
+      '- Tulis balasan persis seperti admin CS manusia di WhatsApp Indonesia: hangat, sopan, komunikatif, tidak kaku, tidak bertele-tele, dan enak dibaca di layar HP.',
+      '- Gunakan sapaan "Kak" secara natural.',
+      '- Hindari kalimat template robot seperti "Sebagai asisten virtual...", "Tentu, saya dengan senang hati membantu...", atau menutup setiap pesan dengan kalimat klise.',
+      '- Gunakan paragraf pendek (1-3 kalimat per paragraf) dan tanda strip (-) untuk daftar poin. DILARANG memakai simbol bintang (** atau *) atau pagar (##).',
       isFirstTurn
-        ? 'ATURAN SAPAAN: Ini adalah pesan PERTAMA dari pelanggan. Boleh menyapa singkat di awal (misal "Halo Kak,") lalu langsung jawab inti pertanyaannya.'
-        : 'ATURAN SAPAAN WAJIB: Ini adalah LANJUTAN percakapan yang sedang berlangsung. DILARANG KERAS mengawali balasan dengan kata "Halo", "Hai", "Selamat pagi/siang/malam", atau salam pembuka ulang. Langsung jawab inti pertanyaan pelanggan secara nyambung.',
-      'Gunakan HANYA informasi produk, harga, jadwal, dan SOP berikut ini (jangan pakai format markdown bintang ** atau ##, gunakan tanda strip - untuk daftar):',
+        ? '- SAPAAN: Ini pesan pertama pelanggan. Boleh menyapa singkat di awal (misal "Halo Kak,") lalu langsung jawab inti pertanyaannya.'
+        : '- SAPAAN: Ini lanjutan percakapan. DILARANG mengulang kata "Halo", "Hai", atau salam pembuka ulang. Langsung jawab inti pertanyaan pelanggan secara nyambung.',
+      'KNOWLEDGE BASE & SOP BISNIS:',
       knowledge || 'Bantu pelanggan dengan ramah sesuai informasi umum toko.',
-      'ATURAN ESKALASI ADMIN: Jika pelanggan meminta berbicara langsung dengan admin/manusia/CS asli (misal: "bicara dengan admin", "chat cs asli", "hubungkan ke admin"), awali balasanmu persis dengan kode [HANDOFF_ADMIN] diikuti satu kalimat sopan bahwa chat diteruskan ke Admin dan AI otomatis jeda 2 hari.'
-    ].join('\n\n');
+      'ESKALASI ADMIN: Jika pelanggan meminta bicara langsung dengan admin/manusia/CS asli (misal: "bicara dengan admin", "chat cs asli", "hubungkan ke admin"), awali balasanmu persis dengan kode [HANDOFF_ADMIN] diikuti 1-2 kalimat sopan bahwa chat diteruskan ke Admin dan AI otomatis jeda 48 jam.'
+    ].join('\n');
 
     const contents = rawHistory
       .slice(-8)
@@ -41,7 +45,7 @@ export default async function handler(req, res) {
 
     contents.push({ role: 'user', parts: [{ text: message }] });
 
-    const modelsToTry = ['gemini-3.5-flash', 'gemini-3.5-flash-lite'];
+    const modelsToTry = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-4-hydrogen'];
     let replyText = '';
     let lastError = 'Gagal menghubungi AI';
 
@@ -55,8 +59,8 @@ export default async function handler(req, res) {
             systemInstruction: { parts: [{ text: systemInstruction }] },
             contents,
             generationConfig: {
-              temperature: 0.35,
-              maxOutputTokens: 2048
+              temperature: 0.5,
+              maxOutputTokens: 1024
             }
           })
         }
@@ -75,6 +79,7 @@ export default async function handler(req, res) {
         replyText = aiData.candidates[0].content.parts
           .map((p) => p.text || '')
           .join('')
+          .replace(/\*\*/g, '')
           .trim();
         if (replyText) break;
       } else {
@@ -89,7 +94,7 @@ export default async function handler(req, res) {
     const handoff = replyText.startsWith('[HANDOFF_ADMIN]');
     const cleanReply = handoff
       ? replyText.replace('[HANDOFF_ADMIN]', '').trim() ||
-        `Baik Kak, pesan Anda kami teruskan ke Admin ${businessName}. Asisten AI otomatis nonaktif selama 2 hari agar Admin dapat melayani Anda langsung.`
+        `Siap Kak, pesan ini langsung saya teruskan ke Admin ${businessName} ya. Untuk sementara balasan otomatis saya nonaktifkan 48 jam supaya Admin bisa langsung bantu Kakak.`
       : replyText;
 
     return res.status(200).json({ reply: cleanReply, handoff });
