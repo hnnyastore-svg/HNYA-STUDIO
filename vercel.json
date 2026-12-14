@@ -2,6 +2,6 @@
   "version": 2,
   "outputDirectory": "public",
   "rewrites": [
-    { "source": "/api/demo", "destination": "/api/demo.js" }
+    { "source": "/api/demo", "destination": "/api/index.js" }
   ]
 }
